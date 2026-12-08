@@ -9,18 +9,20 @@
 :root{--bg:#f4f6f8;--card:#fff;--ink:#16212b;--mut:#5b6b7a;--line:#d9e0e6;--acc:#0b6e69;--neg:#b3362d}
 @media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#182129;--ink:#e8eef3;--mut:#9fb0be;--line:#2c3945;--acc:#4cc2b8;--neg:#ff8a80}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px}
+main{max-width:1280px;margin:0 auto;padding:20px 16px}
 h1{margin:0 0 12px;font-size:1.6rem}
 h2{margin:0 0 12px;font-size:1.1rem}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-nav a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
-nav a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--card)}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid{columns:340px;column-gap:16px}
+.tile{break-inside:avoid;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tile h2{margin:0 0 14px;font-size:1.15rem;color:var(--acc)}
+.tile h3{margin:0 0 10px;font-size:.95rem}
+.tile section{padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--line)}
+.tile h2+section{border-top:0;margin-top:0;padding-top:0}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 label{font-size:.85rem;color:var(--mut)}
 input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 input:focus{outline:2px solid var(--acc)}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
 .out span{display:block;font-size:.85rem;color:var(--mut)}
 .out b{font-size:1.45rem;color:var(--acc);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .out b.neg,td.neg{color:var(--neg)}
@@ -35,16 +37,11 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 <body>
 <main>
 <h1>Common Calcs</h1>
-<nav>
-<a href="#margin">Retained margin</a>
-<a href="#growth">Growth</a>
-<a href="#fx">FX inverter</a>
-<a href="#costplus">Cost plus</a>
-</nav>
 
-<div class="page" id="p-margin">
+<div class="grid">
+<div class="tile" id="p-margin"><h2>Retained margin</h2>
 <section>
-<h2>Deal</h2>
+<h3>Deal</h3>
 <div class="in">
 <label>List price per unit (£)<input id="l" inputmode="decimal" placeholder="e.g. 1,000"></label>
 <label>Quantity<input id="q" inputmode="numeric" value="1"></label>
@@ -55,7 +52,7 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 </div>
 </section>
 <section>
-<h2>Retained margin</h2>
+<h3>Result</h3>
 <div class="out" aria-live="polite" style="margin-top:0"><div><span>Retained margin</span><b id="rm">–</b></div><div><span>Retained margin % of sell</span><b id="rp">–</b></div></div>
 <table><tbody>
 <tr><td>Sell to reseller</td><td id="sell">–</td></tr>
@@ -67,15 +64,15 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 </tbody></table>
 </section>
 <section>
-<h2>How far can we discount?</h2>
+<h3>How far can we discount?</h3>
 <div class="in"><label>Target retained margin (% of sell)<input id="tm" inputmode="decimal" placeholder="e.g. 8"></label></div>
 <div class="out" aria-live="polite"><div><span>Maximum reseller discount off list</span><b id="md">–</b></div><div><span>Minimum sell price, whole deal</span><b id="ms">–</b></div></div>
 </section>
 </div>
 
-<div class="page" id="p-growth" hidden>
+<div class="tile" id="p-growth"><h2>Growth</h2>
 <section>
-<h2>1. How much have we grown?</h2>
+<h3>1. How much have we grown?</h3>
 <div class="in">
 <label>Previous period (£)<input id="a1" inputmode="decimal" placeholder="e.g. 1,000,000"></label>
 <label>Current period (£)<input id="a2" inputmode="decimal" placeholder="e.g. 1,150,000"></label>
@@ -83,7 +80,7 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 <div class="out" aria-live="polite"><div><span>Growth</span><b id="ap">–</b></div><div><span>Change</span><b id="ac">–</b></div></div>
 </section>
 <section>
-<h2>2. What's the target?</h2>
+<h3>2. What's the target?</h3>
 <div class="in">
 <label>Baseline (£)<input id="b1" inputmode="decimal" placeholder="e.g. 1,000,000"></label>
 <label>Growth wanted (%)<input id="b2" inputmode="text" placeholder="e.g. 12"></label>
@@ -91,7 +88,7 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 <div class="out" aria-live="polite"><div><span>Target</span><b id="bt">–</b></div><div><span>Uplift needed</span><b id="bu">–</b></div><div><span>Per quarter (even split)</span><b id="bq">–</b></div><div><span>Per month (even split)</span><b id="bm">–</b></div></div>
 </section>
 <section>
-<h2>3. Multi-year growth (CAGR)</h2>
+<h3>3. Multi-year growth (CAGR)</h3>
 <div class="in">
 <label>Start value (£)<input id="c1" inputmode="decimal" placeholder="e.g. 1,000,000"></label>
 <label>End value (£)<input id="c2" inputmode="decimal" placeholder="e.g. 1,500,000"></label>
@@ -102,29 +99,30 @@ button{margin-top:12px;padding:10px 16px;font:inherit;background:var(--acc);colo
 </section>
 </div>
 
-<div class="page" id="p-fx" hidden>
+<div class="tile" id="p-fx"><h2>FX inverter</h2>
 <section>
-<h2>Invert a rate</h2>
+<h3>Invert a rate</h3>
 <div class="in"><label>FX rate<input id="r" inputmode="decimal" value="1.2"></label></div>
 <div class="out" aria-live="polite"><div><span>Inverted rate (1 ÷ rate)</span><b id="i">–</b></div></div>
 <button id="cp" type="button">Copy result</button>
 </section>
 </div>
-<div class="page" id="p-costplus" hidden>
+<div class="tile" id="p-costplus"><h2>Cost plus ⇄ retained margin</h2>
 <section>
-<h2>Buy price</h2>
+<h3>Buy price</h3>
 <div class="in"><label>Buy price (£)<input id="xb" inputmode="decimal" value="10,000"></label></div>
 </section>
 <section>
-<h2>Retained margin → Cost plus</h2>
+<h3>Retained margin → Cost plus</h3>
 <div class="in"><label>Retained margin (% of sell)<input id="xm" inputmode="decimal" value="5"></label></div>
 <div class="out" aria-live="polite"><div><span>Sell price (buy ÷ (1 − margin))</span><b id="xms">–</b></div><div><span>Equivalent cost plus</span><b id="xmc">–</b></div></div>
 </section>
 <section>
-<h2>Cost plus → Retained margin</h2>
+<h3>Cost plus → Retained margin</h3>
 <div class="in"><label>Cost plus (% on buy)<input id="xc" inputmode="decimal" value="5"></label></div>
 <div class="out" aria-live="polite"><div><span>Sell price (buy × (1 + cost plus))</span><b id="xcs">–</b></div><div><span>Equivalent retained margin</span><b id="xcm">–</b></div></div>
 </section>
+</div>
 </div>
 </main>
 <script>
@@ -197,13 +195,6 @@ function calc(){
 document.addEventListener('input',calc);calc();
 })();
 
-/* Tabs: the address (#margin, #growth, #fx) picks the calculator */
-function show(){
- const k=['margin','growth','fx','costplus'].find(n=>'#'+n===location.hash)||'margin';
- document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+k);
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-}
-addEventListener('hashchange',show);show();
 </script>
 </body>
 </html>
